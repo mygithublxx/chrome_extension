@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Mock 数据插件",
+  "version": "1.0",
+  "description": "一个用于拦截并 Mock 数据的 Chrome 插件",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "256": "images/256.png"
+  },
+  "background": {
+    "service_worker": "dist/background/index.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dist/content/index.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["dist/injected/index.js", "images/256.png"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "permissions": [
+    "scripting",
+    "storage",
+    "activeTab",
+    "declarativeNetRequest",
+    "tabs"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "devtools_page": "devtools.html"
+}
